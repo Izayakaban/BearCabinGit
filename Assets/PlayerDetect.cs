@@ -10,12 +10,16 @@ public class PlayerDetect : MonoBehaviour
     EnemyMovement enemyMove;
     [SerializeField] private EnemyAnimation eAnim;
 
+    [SerializeField] private SceneManagement scene;
+
     void Start()
     {
         playerDetected = false;
 
         enemyMove = GameObject.FindGameObjectWithTag("Enemy").GetComponent<EnemyMovement>();
         eAnim = GameObject.FindGameObjectWithTag("BearTag").GetComponent<EnemyAnimation>();
+
+        scene = GameObject.FindGameObjectWithTag("SceneTag").GetComponent<SceneManagement>();
     }
 
     // Update is called once per frame
@@ -29,6 +33,11 @@ public class PlayerDetect : MonoBehaviour
                 eAnim.ChangeAnimation(true);
             }
 
+        }
+
+        if (other.gameObject.tag == "Enemy")
+        {
+            scene.LoadLoseScene();
         }
     }
 

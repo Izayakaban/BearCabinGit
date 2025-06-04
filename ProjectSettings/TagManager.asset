@@ -11,6 +11,7 @@ TagManager:
   - StickTag
   - FireZoneTag
   - FireLightTag
+  - SceneTag
   layers:
   - Default
   - TransparentFX
