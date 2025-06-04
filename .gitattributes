@@ -1,0 +1,2 @@
+Assets/ANIMALS[[:space:]]FULL[[:space:]]PACK/** filter=lfs diff=lfs merge=lfs -text
+Assets/B3DArt/** filter=lfs diff=lfs merge=lfs -text
