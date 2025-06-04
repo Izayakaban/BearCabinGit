@@ -7,15 +7,21 @@ public class StickInteract : MonoBehaviour
 {
 
     [SerializeField] private FrostEffect frost;
+    [SerializeField] private Light fireLight;
 
     private int stickCount;
     private bool furnaceOn;
+    private int furnaceSticks;
     // Start is called before the first frame update
     void Start()
     {
         stickCount = 0;
+        furnaceSticks = 0;
         frost = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<FrostEffect>();
         StartCoroutine(frost.ManageFrost(false));
+
+        fireLight = GameObject.FindGameObjectWithTag("FireLightTag").GetComponent<Light>();
+        fireLight.intensity = 0f;
     }
 
     // Update is called once per frame
@@ -25,11 +31,13 @@ public class StickInteract : MonoBehaviour
         {
             Destroy(other.gameObject);
             stickCount++;
+            Debug.Log(stickCount);
         }
 
         if (other.gameObject.tag == "FireZoneTag" && furnaceOn)
         {
             StartCoroutine(frost.ManageFrost(true));
+            Debug.Log("Should be Warming");
         }
     }
 
@@ -50,16 +58,23 @@ public class StickInteract : MonoBehaviour
         {
             if (Input.GetKey(KeyCode.E))
             {
-                Debug.Log("Stick Dropped");
+                furnaceSticks += stickCount;
+                Debug.Log("Fed " + furnaceSticks + " sticks");
+                stickCount -= stickCount;
+                Debug.Log("Player has " + stickCount + " sticks");
+                StartCoroutine(frost.ManageFrost(true));
+                StartCoroutine(FurnaceOnTime());
             }
         }
     }
 
-    IEnumerator WarmTime()
+    IEnumerator FurnaceOnTime()
     {
-        while (stickCount > 0)
+        while (furnaceSticks > 0)
         {
-            stickCount--;
+            furnaceOn = true;
+            fireLight.intensity = 0.5f * furnaceSticks;
+            furnaceSticks--; 
             yield return new WaitForSeconds(4);
         }
         if (stickCount == 0)

@@ -10,6 +10,7 @@ TagManager:
   - BearTag
   - StickTag
   - FireZoneTag
+  - FireLightTag
   layers:
   - Default
   - TransparentFX

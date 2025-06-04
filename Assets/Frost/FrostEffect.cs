@@ -9,7 +9,7 @@ public class FrostEffect : MonoBehaviour
     public float EdgeSharpness = 1; //>=1
     public float minFrost = 0; //0-1
     public float maxFrost = 1; //0-1
-    public float seethroughness = 0.2f; //blends between 2 ways of applying the frost effect: 0=normal blend mode, 1="overlay" blend mode
+    [SerializeField] private float seethroughness = 0.8f; //blends between 2 ways of applying the frost effect: 0=normal blend mode, 1="overlay" blend mode
     public float distortion = 0.1f; //how much the original image is distorted through the frost (value depends on normal map)
     public Texture2D Frost; //RGBA
     public Texture2D FrostNormals; //normalmap
@@ -22,6 +22,7 @@ public class FrostEffect : MonoBehaviour
         material = new Material(Shader);
         material.SetTexture("_BlendTex", Frost);
         material.SetTexture("_BumpMap", FrostNormals);
+        seethroughness = 0.95f;
     }
 
     private void OnRenderImage(RenderTexture source, RenderTexture destination)
@@ -53,7 +54,11 @@ public class FrostEffect : MonoBehaviour
             {
                 break;
             }
-            yield return new WaitForSeconds(1);
+            yield return new WaitForSeconds(0.30f);
+            if (FrostAmount > 0)
+            {
+                FrostAmount -= 0.04f;
+            }
             Debug.Log("Got Warmer");
         }
         while (!warming)
@@ -63,6 +68,7 @@ public class FrostEffect : MonoBehaviour
                 break;
             }
             yield return new WaitForSeconds(5);
+            FrostAmount += 0.04f;
             Debug.Log("Got Colder");
         }
     }
