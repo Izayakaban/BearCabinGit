@@ -12,6 +12,8 @@ TagManager:
   - FireZoneTag
   - FireLightTag
   - SceneTag
+  - SafeTag
+  - DoorTag
   layers:
   - Default
   - TransparentFX

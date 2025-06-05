@@ -12,9 +12,12 @@ public class PlayerDetect : MonoBehaviour
 
     [SerializeField] private SceneManagement scene;
 
+    private bool indoors;
+
     void Start()
     {
         playerDetected = false;
+        indoors = false;
 
         enemyMove = GameObject.FindGameObjectWithTag("Enemy").GetComponent<EnemyMovement>();
         eAnim = GameObject.FindGameObjectWithTag("BearTag").GetComponent<EnemyAnimation>();
@@ -25,7 +28,7 @@ public class PlayerDetect : MonoBehaviour
     // Update is called once per frame
     void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "DetectionRangeTag")
+        if (other.gameObject.tag == "DetectionRangeTag" && !indoors)
         {
             if (!playerDetected)
             {
@@ -39,13 +42,24 @@ public class PlayerDetect : MonoBehaviour
         {
             scene.LoadLoseScene();
         }
+
+        if (other.gameObject.tag == "SafeTag")
+        {
+            indoors = true;
+            StartCoroutine(StopChaseTimer(0));
+        }
     }
 
     void OnTriggerExit(Collider other)
     {
         if (other.gameObject.tag == "DetectionRangeTag")
         {
-            StartCoroutine(StopChaseTimer(Random.Range(3,5)));
+            StartCoroutine(StopChaseTimer(Random.Range(3, 5)));
+        }
+        
+     if (other.gameObject.tag == "SafeTag")
+        {
+            indoors = false;
         }
     }
 

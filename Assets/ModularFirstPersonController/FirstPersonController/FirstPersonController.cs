@@ -370,6 +370,8 @@ public class FirstPersonController : MonoBehaviour
         }
     }
 
+
+
     void FixedUpdate()
     {
         #region Movement
@@ -383,11 +385,17 @@ public class FirstPersonController : MonoBehaviour
             // Will allow head bob
             if (targetVelocity.x != 0 || targetVelocity.z != 0 && isGrounded)
             {
-                isWalking = true;
+                if (!isWalking)
+                {
+                    StartCoroutine(WalkSounds());
+                    isWalking = true;
+                }
+                
             }
             else
             {
                 isWalking = false;
+                isNotWalking();
             }
 
             // All movement calculations shile sprint is active
@@ -445,6 +453,20 @@ public class FirstPersonController : MonoBehaviour
         }
 
         #endregion
+    }
+
+    IEnumerator WalkSounds()
+    {
+        while (true)
+        {
+            FindObjectOfType<AudioManagement>().Play("RightFootStep");
+            yield return new WaitForSeconds(.8f);
+        }  
+    }
+
+    void isNotWalking()
+    {
+        FindObjectOfType<AudioManagement>().Stop("RightFootStep");
     }
 
     // Sets isGrounded based on a raycast sent straigth down from the player object

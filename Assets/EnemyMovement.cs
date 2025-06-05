@@ -36,6 +36,11 @@ public class EnemyMovement : MonoBehaviour
         {
             NewWalkPoint(Random.Range(0, walkPoints.Length));
         }
+
+        if (other.gameObject.tag == "SafeTag")
+        {
+            NewWalkPoint(Random.Range(0, walkPoints.Length));
+        }
     }
 
     void NewWalkPoint(int pointNumber)
