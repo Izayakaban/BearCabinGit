@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using TMPro;
 
 public class StickInteract : MonoBehaviour
 {
@@ -9,12 +10,17 @@ public class StickInteract : MonoBehaviour
     [SerializeField] private FrostEffect frost;
     [SerializeField] private Light fireLight;
 
+    [SerializeField] private TextMeshProUGUI eText;
+    [SerializeField] private TextMeshProUGUI lText;
+
     private int stickCount;
     private bool furnaceOn;
     private int furnaceSticks;
     // Start is called before the first frame update
     void Start()
     {
+        eText.enabled = false;
+        lText.enabled = false;
         stickCount = 0;
         furnaceSticks = 0;
         frost = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<FrostEffect>();
@@ -24,21 +30,52 @@ public class StickInteract : MonoBehaviour
         fireLight.intensity = 0f;
     }
 
+    void Awake()
+    {
+        StartCoroutine(WindDelay());       
+    }
+
+    private IEnumerator WindDelay()
+    {
+        yield return new WaitForSeconds(1);
+        FindObjectOfType<AudioManagement>().Play("Wind"); 
+    }
+
     // Update is called once per frame
     void OnTriggerEnter(Collider other)
     {
         if (other.gameObject.tag == "StickTag")
         {
-            Destroy(other.gameObject);
-            stickCount++;
-            Debug.Log(stickCount);
+            if (stickCount < 4)
+            {
+                Destroy(other.gameObject);
+                stickCount++;
+                FindObjectOfType<AudioManagement>().Play("StickSound");
+            }
+            else
+            {
+                //Debug.Log("LimitReached");
+                StartCoroutine(stickLimit());
+            }
         }
-
+        
+        if (other.gameObject.tag == "FireZoneTag")
+            {
+                eText.enabled = true;
+            }
+        
         if (other.gameObject.tag == "FireZoneTag" && furnaceOn)
         {
             StartCoroutine(frost.ManageFrost(true));
-            Debug.Log("Should be Warming");
         }
+
+    }
+
+    private IEnumerator stickLimit()
+    {
+        lText.enabled = true;
+        yield return new WaitForSeconds(2);
+        lText.enabled = false;
     }
 
 
@@ -46,6 +83,7 @@ public class StickInteract : MonoBehaviour
     {
         if (other.gameObject.tag == "FireZoneTag")
         {
+            eText.enabled = false;
             StartCoroutine(frost.ManageFrost(false));
         }
     }
@@ -58,10 +96,10 @@ public class StickInteract : MonoBehaviour
         {
             if (Input.GetKey(KeyCode.E))
             {
+                eText.enabled = false;
                 furnaceSticks += stickCount;
-                Debug.Log("Fed " + furnaceSticks + " sticks");
+                FindObjectOfType<AudioManagement>().Play("Feed");
                 stickCount -= stickCount;
-                Debug.Log("Player has " + stickCount + " sticks");
                 StartCoroutine(frost.ManageFrost(true));
                 StartCoroutine(FurnaceOnTime());
             }

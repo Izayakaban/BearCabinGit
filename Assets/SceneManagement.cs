@@ -10,7 +10,10 @@ public class SceneManagement : MonoBehaviour
     {
         //DontDestroyOnLoad(gameObject);
         //DontDestroyOnLoad(this);
+        
     }
+
+    
 
     // Update is called once per frame
     void Update()
@@ -27,6 +30,10 @@ public class SceneManagement : MonoBehaviour
     {
         SceneManager.LoadScene(1);
     }
+    public void LoadControlsScene()
+    {
+        SceneManager.LoadScene(5);
+    }
 
     public void LoadWinScene()
     {
@@ -40,5 +47,10 @@ public class SceneManagement : MonoBehaviour
         SceneManager.LoadScene(3);
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
+    }
+
+    public void LoadInfoScene()
+    {
+        SceneManager.LoadScene(4);
     }
 }

@@ -29,6 +29,21 @@ public class EnemyMovement : MonoBehaviour
         detect = playerObject.GetComponent<PlayerDetect>();
     }
 
+    void Awake()
+    {
+        StartCoroutine(GrowlTimer());
+    }
+
+    private IEnumerator GrowlTimer()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(Random.Range(7, 16));
+            FindObjectOfType<AudioManagement>().Play("Growl"); 
+        }
+        
+    }
+
     // Update is called once per frame
     void OnTriggerEnter(Collider other)
     {

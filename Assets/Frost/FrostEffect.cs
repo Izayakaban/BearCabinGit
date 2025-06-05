@@ -17,6 +17,8 @@ public class FrostEffect : MonoBehaviour
 
     private Material material;
 
+    [SerializeField] private SceneManagement scene;
+
     private void Awake()
     {
         material = new Material(Shader);
@@ -55,11 +57,16 @@ public class FrostEffect : MonoBehaviour
                 break;
             }
             yield return new WaitForSeconds(0.30f);
-            if (FrostAmount > 0)
+            if (FrostAmount > 0 && warming)
             {
                 FrostAmount -= 0.04f;
+                
             }
-            Debug.Log("Got Warmer");
+            else
+            {
+                warming = false;
+            }
+            //Debug.Log("Got Warmer");
         }
         while (!warming)
         {
@@ -67,9 +74,13 @@ public class FrostEffect : MonoBehaviour
             {
                 break;
             }
-            yield return new WaitForSeconds(5);
+            yield return new WaitForSeconds(4);
             FrostAmount += 0.04f;
-            Debug.Log("Got Colder");
+            //Debug.Log("Colder");
+            if (FrostAmount >= 0.48f)
+            {
+                scene.LoadLoseScene();
+            }
         }
     }
 }

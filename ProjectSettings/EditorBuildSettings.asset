@@ -17,4 +17,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/LoseScene.unity
     guid: 3b578a968ec3f5046b5b5728bfef3976
+  - enabled: 1
+    path: Assets/Scenes/DirectionScene.unity
+    guid: 9f749b9fdfca96b41a6c0c6b6ce92a97
+  - enabled: 1
+    path: Assets/Scenes/ControlsScene.unity
+    guid: 8cc0da09e1e43a44d9f80b52032ccdc3
   m_configObjects: {}

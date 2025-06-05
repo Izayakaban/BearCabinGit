@@ -387,7 +387,7 @@ public class FirstPersonController : MonoBehaviour
             {
                 if (!isWalking)
                 {
-                    StartCoroutine(WalkSounds());
+                    //StartCoroutine(WalkSounds());
                     isWalking = true;
                 }
                 
@@ -395,7 +395,7 @@ public class FirstPersonController : MonoBehaviour
             else
             {
                 isWalking = false;
-                isNotWalking();
+                //isNotWalking();
             }
 
             // All movement calculations shile sprint is active

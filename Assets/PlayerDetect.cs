@@ -25,6 +25,18 @@ public class PlayerDetect : MonoBehaviour
         scene = GameObject.FindGameObjectWithTag("SceneTag").GetComponent<SceneManagement>();
     }
 
+    void Awake()
+    {
+        StartCoroutine(WinTimer());
+    }
+
+    private IEnumerator WinTimer()
+    {
+        yield return new WaitForSeconds(180);
+        FindObjectOfType<AudioManagement>().Play("Morning");
+        scene.LoadWinScene();
+    }
+
     // Update is called once per frame
     void OnTriggerEnter(Collider other)
     {
@@ -33,6 +45,7 @@ public class PlayerDetect : MonoBehaviour
             if (!playerDetected)
             {
                 playerDetected = true;
+                FindObjectOfType<AudioManagement>().Play("Roar"); 
                 eAnim.ChangeAnimation(true);
             }
 
