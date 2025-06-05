@@ -22,6 +22,8 @@ public class FirstPersonController : MonoBehaviour
 
     public Camera playerCamera;
 
+    //public AudioSource sounds;
+
     public float fov = 60f;
     public bool invertCamera = false;
     public bool cameraCanMove = true;
@@ -131,8 +133,12 @@ public class FirstPersonController : MonoBehaviour
 
     #endregion
 
+    
+
     private void Awake()
     {
+        //sounds.GetComponent<AudioSource>();
+
         rb = GetComponent<Rigidbody>();
 
         crosshairObject = GetComponentInChildren<Image>();
