@@ -24,7 +24,7 @@ public class StickInteract : MonoBehaviour
         stickCount = 0;
         furnaceSticks = 0;
         frost = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<FrostEffect>();
-        StartCoroutine(frost.ManageFrost(false));
+        
 
         fireLight = GameObject.FindGameObjectWithTag("FireLightTag").GetComponent<Light>();
         fireLight.intensity = 0f;
@@ -32,7 +32,8 @@ public class StickInteract : MonoBehaviour
 
     void Awake()
     {
-        StartCoroutine(WindDelay());       
+        StartCoroutine(WindDelay()); 
+        StartCoroutine(frost.ManageFreeze());      
     }
 
     private IEnumerator WindDelay()
@@ -84,7 +85,7 @@ public class StickInteract : MonoBehaviour
         if (other.gameObject.tag == "FireZoneTag")
         {
             eText.enabled = false;
-            StartCoroutine(frost.ManageFrost(false));
+            //StartCoroutine(frost.ManageFrost(false));
         }
     }
 

@@ -50,37 +50,33 @@ public class FrostEffect : MonoBehaviour
 
     public IEnumerator ManageFrost(bool warming)
     {
-        while (warming)
         {
-            if (!warming)
+            while (FrostAmount > 0)
             {
-                break;
-            }
-            yield return new WaitForSeconds(0.30f);
-            if (FrostAmount > 0 && warming)
-            {
+                if (FrostAmount <= 0)
+                {
+                    break;
+                }
                 FrostAmount -= 0.04f;
-                
+                Debug.Log("Got Warmer");
+                yield return new WaitForSeconds(0.30f);
             }
-            else
-            {
-                warming = false;
-            }
-            //Debug.Log("Got Warmer");
         }
-        while (!warming)
+
+    }
+
+    public IEnumerator ManageFreeze()
+    {
+        while (true)
         {
-            if (warming)
-            {
-                break;
-            }
-            yield return new WaitForSeconds(4);
             FrostAmount += 0.04f;
-            //Debug.Log("Colder");
+        Debug.Log(FrostAmount);
+        yield return new WaitForSeconds(4);
             if (FrostAmount >= 0.48f)
             {
                 scene.LoadLoseScene();
             }
         }
+        
     }
 }
