@@ -24,11 +24,13 @@ public class SceneManagement : MonoBehaviour
     public void LoadMenuScene()
     {
         SceneManager.LoadScene(0);
+        FindObjectOfType<AudioManagement>().Stop("Morning");
     }
 
     public void LoadLevelScene()
     {
         SceneManager.LoadScene(1);
+        FindObjectOfType<AudioManagement>().Stop("Morning");
     }
     public void LoadControlsScene()
     {
