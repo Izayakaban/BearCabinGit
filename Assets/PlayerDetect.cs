@@ -32,7 +32,7 @@ public class PlayerDetect : MonoBehaviour
 
     private IEnumerator WinTimer()
     {
-        yield return new WaitForSeconds(18);
+        yield return new WaitForSeconds(100);
         FindObjectOfType<AudioManagement>().Play("Morning");
         scene.LoadWinScene();
     }
